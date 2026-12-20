@@ -361,6 +361,50 @@ def _clear(case: dict) -> bool:
     return d.max() > 0.15 * np.abs(pre["i_line"]).max()
 
 
+def _same_record(a: Path, b: Path) -> str | None:
+    """Two builds of a record agree when the comtrade package reads the same
+    channels, the same sample times and values within 1e-6 of each channel's
+    span. 32-bit and float samples carry the last bits of the simulation,
+    which differ between CPUs and BLAS builds, so these are not byte
+    compared; 16-bit and ASCII records come out identical anyway."""
+    import warnings
+
+    import comtrade
+    recs = []
+    for p in (a, b):
+        r = comtrade.Comtrade(ignore_warnings=True)
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            if p.suffix == ".cff":
+                r.load(str(p))
+            else:
+                r.load(str(p), str(p.with_suffix(".dat")))
+        recs.append(r)
+    ra, rb = recs
+    if ra.analog_channel_ids != rb.analog_channel_ids or ra.status_channel_ids != rb.status_channel_ids:
+        return "channels differ"
+    if ra.cfg.rev_year != rb.cfg.rev_year or ra.ft != rb.ft or ra.cfg.sample_rates != rb.cfg.sample_rates:
+        return "header differs"
+    if not np.array_equal(np.asarray(ra.time), np.asarray(rb.time)):
+        return "sample times differ"
+    for ca, cb in zip(ra.cfg.analog_channels, rb.cfg.analog_channels):
+        if (ca.ph, ca.ccbm, ca.uu, ca.pors, ca.primary, ca.secondary) != (cb.ph, cb.ccbm, cb.uu, cb.pors, cb.primary,
+                                                                          cb.secondary):
+            return f"channel {ca.name} description differs"
+    for name, va, vb in zip(ra.analog_channel_ids, ra.analog, rb.analog):
+        va, vb = np.asarray(va, dtype=float), np.asarray(vb, dtype=float)
+        if not np.array_equal(np.isnan(va), np.isnan(vb)):
+            return f"missing samples of {name} differ"
+        ok = ~np.isnan(va)
+        span = np.abs(va[ok]).max() or 1.0
+        if np.abs(va[ok] - vb[ok]).max() > 1e-6 * span:
+            return f"values of {name} differ"
+    for va, vb in zip(ra.status, rb.status):
+        if list(va) != list(vb):
+            return "status channels differ"
+    return None
+
+
 def main() -> int:
     p = argparse.ArgumentParser()
     p.add_argument("--check", action="store_true", help="rebuild in a scratch directory and compare")
@@ -380,12 +424,19 @@ def main() -> int:
                 bad.append(f"{sub}: file lists differ")
                 continue
             for name in mine:
-                if not filecmp.cmp(ROOT / sub / name, tmp / sub / name, shallow=False):
+                a, b = ROOT / sub / name, tmp / sub / name
+                if a.suffix in (".dat",):
+                    continue  # compared with its CFG below
+                if a.suffix in (".cfg", ".cff"):
+                    problem = _same_record(a, b)
+                    if problem:
+                        bad.append(f"{sub}/{name}: {problem}")
+                elif not filecmp.cmp(a, b, shallow=False):
                     bad.append(f"{sub}/{name}")
         if bad:
             print("not reproducible:", *bad, sep="\n  ")
             return 1
-    print("data reproduces byte for byte")
+    print("data reproduces: answers and case files byte for byte, records value for value")
     return 0
 
 
