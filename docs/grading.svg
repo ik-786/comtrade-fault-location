@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8c959f"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="420" rx="14" fill="#ffffff"/>
+
+  <!-- container -->
+  <text x="40" y="40" font-size="13" font-weight="600" fill="#57606a" letter-spacing="0.5">AGENT, IN THE CONTAINER</text>
+  <rect x="40" y="58" width="240" height="300" rx="10" fill="#f6f8fa" stroke="#d0d7de"/>
+  <g font-size="14" fill="#1f2328">
+    <text x="58" y="88" font-weight="600">/app/docs/SPEC.md</text>
+    <text x="58" y="108" font-size="12" fill="#57606a">power system, fault models,</text>
+    <text x="58" y="124" font-size="12" fill="#57606a">channels, output, grading</text>
+    <text x="58" y="160" font-weight="600">/app/examples/</text>
+    <text x="58" y="180" font-size="12" fill="#57606a">2 records, case files, answers</text>
+    <text x="58" y="216" font-weight="600">no COMTRADE library</text>
+    <text x="58" y="236" font-size="12" fill="#57606a">standard library only</text>
+    <text x="58" y="272" font-weight="600">writes /app/faultloc.py</text>
+    <text x="58" y="292" font-size="12" fill="#57606a">record + case file in, JSON out</text>
+    <text x="58" y="336" font-size="12" fill="#57606a">never sees the hidden records</text>
+  </g>
+
+  <!-- hidden records -->
+  <text x="320" y="40" font-size="13" font-weight="600" fill="#57606a" letter-spacing="0.5">GRADING</text>
+  <rect x="320" y="58" width="250" height="168" rx="10" fill="#ddf4ff" stroke="#54aeff"/>
+  <g font-size="14" fill="#1f2328">
+    <text x="338" y="88" font-weight="600">26 hidden records</text>
+    <text x="338" y="110" font-size="12" fill="#57606a">C37.111 1991, 1999 and 2013</text>
+    <text x="338" y="128" font-size="12" fill="#57606a">ASCII, BINARY, BINARY32, FLOAT32</text>
+    <text x="338" y="146" font-size="12" fill="#57606a">CFG/DAT pairs and single-file CFF</text>
+    <text x="338" y="164" font-size="12" fill="#57606a">1 to 3 sampling rates, timestamps only</text>
+    <text x="338" y="182" font-size="12" fill="#57606a">secondary values, kA, missing samples</text>
+    <text x="338" y="200" font-size="12" fill="#57606a">10 fault types, Rf up to 60 ohm</text>
+  </g>
+  <rect x="320" y="266" width="250" height="70" rx="10" fill="#f6f8fa" stroke="#d0d7de"/>
+  <text x="338" y="296" font-size="14" font-weight="600" fill="#1f2328">python -I -S sandbox.py</text>
+  <text x="338" y="318" font-size="12" fill="#57606a">stdlib modules only, no processes</text>
+  <line x1="280" y1="301" x2="314" y2="301" stroke="#8c959f" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="445" y1="226" x2="445" y2="260" stroke="#8c959f" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- checker -->
+  <rect x="610" y="58" width="310" height="300" rx="10" fill="#dafbe1" stroke="#4ac26b"/>
+  <g font-size="14" fill="#1f2328">
+    <text x="628" y="88" font-weight="600">answers from the simulation</text>
+    <text x="628" y="108" font-size="12" fill="#57606a">the fault each record was made with,</text>
+    <text x="628" y="124" font-size="12" fill="#57606a">not a reference locator's output</text>
+    <text x="628" y="160" font-size="13" font-weight="600">every record</text>
+    <text x="628" y="182" font-size="12" fill="#1f2328">fault type exact</text>
+    <text x="628" y="200" font-size="12" fill="#1f2328">distance within 1% of the line length</text>
+    <text x="628" y="218" font-size="12" fill="#1f2328">inception within 2 ms</text>
+    <text x="628" y="254" font-size="13" font-weight="600">all 26 right: reward 1</text>
+    <text x="628" y="274" font-size="13" font-weight="600">anything else: reward 0</text>
+    <text x="628" y="314" font-size="12" fill="#57606a">simulator checked against an EMTP-style</text>
+    <text x="628" y="330" font-size="12" fill="#57606a">solver; files checked with the comtrade package</text>
+  </g>
+  <line x1="570" y1="301" x2="604" y2="301" stroke="#8c959f" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <text x="40" y="396" font-size="12" fill="#57606a">Takagi's method fails 10 of the 26 records, the reactance method 18, and every COMTRADE rule has a record that catches it.</text>
+</svg>
