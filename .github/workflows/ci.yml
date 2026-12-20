@@ -1,0 +1,58 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  data:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install numpy==2.5.3 scipy==1.18.1 comtrade==0.3.2
+      - name: Records reproduce byte for byte and read back with the comtrade package
+        run: python dev/make_data.py --check
+
+  local:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install pytest==8.3.4
+      - name: Oracle, null and every wrong locator
+        run: python scripts/run_local.py --all
+      - name: Which hidden record catches which mistake
+        run: python scripts/run_local.py --matrix
+
+  simulator:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install numpy==2.5.3 scipy==1.18.1 comtrade==0.3.2
+      - name: Closed-form solution agrees with an EMTP-style nodal solver
+        run: python dev/check_simulator.py
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t task-env environment
+      - name: Oracle must score 1
+        run: |
+          out=$(docker run --rm -v "$PWD/tests:/tests" -v "$PWD/solution:/solution" task-env \
+            bash -c "bash /solution/solve.sh && bash /tests/test.sh; cat /logs/verifier/reward.txt")
+          echo "$out" | tail -n 5
+          test "$(echo "$out" | tail -n 1)" = "1"
+      - name: Null must score 0
+        run: |
+          out=$(docker run --rm -v "$PWD/tests:/tests" task-env \
+            bash -c "bash /tests/test.sh; cat /logs/verifier/reward.txt")
+          test "$(echo "$out" | tail -n 1)" = "0"
