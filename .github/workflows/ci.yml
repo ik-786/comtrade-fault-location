@@ -13,7 +13,7 @@ jobs:
         with:
           python-version: "3.13"
       - run: pip install numpy==2.5.3 scipy==1.18.1 comtrade==0.3.2
-      - name: Records reproduce byte for byte and read back with the comtrade package
+      - name: Records reproduce and read back with the comtrade package
         run: python dev/make_data.py --check
 
   local:
