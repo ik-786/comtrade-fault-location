@@ -109,6 +109,8 @@ def emtp(case, times, t_fault, dt=5e-6):
     targets = list(times)
     ti = 0
     while ti < len(targets):
+        if tt > targets[ti] + dt / 2:
+            raise RuntimeError(f"stepped past the sample at t={targets[ti]}")
         if abs(targets[ti] - tt) < dt / 2:
             out_t.append(tt)
             out_v.append(Vn[1].copy())
@@ -175,7 +177,9 @@ def main():
               "phasor mismatch", {k: f"{v:.1e}" for k, v in phasor_check(case).items()})
         f = case["frequency_hz"]
         dt = 5e-6
-        t_fault = round(2.3 / f / dt) * dt
+        # the fault lands between output samples, 7 steps after one, so no sample sits on the
+        # discontinuity or inside the switching steps
+        t_fault = (20 * round(2.3 / f / dt / 20) + 7) * dt
         times = np.arange(0, round(6 / f / dt)) * dt
         times = times[::20]
         net = sim.Network(case)
