@@ -65,7 +65,9 @@ with a nodal phasor solution to 1e-11.
 (CT and VT ratios, noise, quantisation, other feeders, a DC channel, status channels) and writes the
 record with [`dev/comtrade_writer.py`](dev/comtrade_writer.py). Every record is then read back with the
 independent [`comtrade`](https://pypi.org/project/comtrade/) package, and its values and sample times
-must match what was written. CI rebuilds all records and fails if one byte changes.
+must match what was written. CI rebuilds everything and fails if an answer or case file changes by one
+byte or a record by more than 1e-6 of a channel's range (32-bit and float samples keep the last bits of
+the simulation, which differ between CPUs).
 
 ## Hidden records
 
