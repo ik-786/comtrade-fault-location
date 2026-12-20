@@ -1,0 +1,262 @@
+[
+  {
+    "name": "r01_1999_ascii",
+    "record": "r01_1999_ascii.cfg",
+    "case": "r01_1999_ascii.json",
+    "expected": {
+      "fault_type": "AG",
+      "distance_km": 48.2132,
+      "inception_s": 0.0476768
+    }
+  },
+  {
+    "name": "r02_1999_binary_secondary",
+    "record": "r02_1999_binary_secondary.cfg",
+    "case": "r02_1999_binary_secondary.json",
+    "expected": {
+      "fault_type": "BC",
+      "distance_km": 123.343,
+      "inception_s": 0.0436354
+    }
+  },
+  {
+    "name": "r03_1991_ascii",
+    "record": "r03_1991_ascii.cfg",
+    "case": "r03_1991_ascii.json",
+    "expected": {
+      "fault_type": "CAG",
+      "distance_km": 5.071,
+      "inception_s": 0.0468692
+    }
+  },
+  {
+    "name": "r04_1991_binary",
+    "record": "r04_1991_binary.cfg",
+    "case": "r04_1991_binary.json",
+    "expected": {
+      "fault_type": "ABC",
+      "distance_km": 89.1528,
+      "inception_s": 0.0214884
+    }
+  },
+  {
+    "name": "r05_2013_binary32",
+    "record": "r05_2013_binary32.cfg",
+    "case": "r05_2013_binary32.json",
+    "expected": {
+      "fault_type": "AB",
+      "distance_km": 156.3663,
+      "inception_s": 0.0519033
+    }
+  },
+  {
+    "name": "r06_2013_float32",
+    "record": "r06_2013_float32.cfg",
+    "case": "r06_2013_float32.json",
+    "expected": {
+      "fault_type": "CG",
+      "distance_km": 2.6401,
+      "inception_s": 0.0380732
+    }
+  },
+  {
+    "name": "r07_2013_cff_ascii",
+    "record": "r07_2013_cff_ascii.cff",
+    "case": "r07_2013_cff_ascii.json",
+    "expected": {
+      "fault_type": "BCG",
+      "distance_km": 105.4086,
+      "inception_s": 0.0504405
+    }
+  },
+  {
+    "name": "r08_2013_cff_binary",
+    "record": "r08_2013_cff_binary.cff",
+    "case": "r08_2013_cff_binary.json",
+    "expected": {
+      "fault_type": "CA",
+      "distance_km": 15.6479,
+      "inception_s": 0.0518112
+    }
+  },
+  {
+    "name": "r09_two_rates",
+    "record": "r09_two_rates.cfg",
+    "case": "r09_two_rates.json",
+    "expected": {
+      "fault_type": "AG",
+      "distance_km": 102.5779,
+      "inception_s": 0.0358065
+    }
+  },
+  {
+    "name": "r10_timestamps_only",
+    "record": "r10_timestamps_only.cfg",
+    "case": "r10_timestamps_only.json",
+    "expected": {
+      "fault_type": "BG",
+      "distance_km": 100.597,
+      "inception_s": 0.0468154
+    }
+  },
+  {
+    "name": "r11_timestamps_timemult",
+    "record": "r11_timestamps_timemult.cfg",
+    "case": "r11_timestamps_timemult.json",
+    "expected": {
+      "fault_type": "ABG",
+      "distance_km": 30.0119,
+      "inception_s": 0.0566109
+    }
+  },
+  {
+    "name": "r12_missing_samples",
+    "record": "r12_missing_samples.cfg",
+    "case": "r12_missing_samples.json",
+    "expected": {
+      "fault_type": "CG",
+      "distance_km": 26.9528,
+      "inception_s": 0.0468563
+    }
+  },
+  {
+    "name": "r13_kiloamperes",
+    "record": "r13_kiloamperes.cfg",
+    "case": "r13_kiloamperes.json",
+    "expected": {
+      "fault_type": "BC",
+      "distance_km": 45.029,
+      "inception_s": 0.0443047
+    }
+  },
+  {
+    "name": "r14_float32_secondary",
+    "record": "r14_float32_secondary.cfg",
+    "case": "r14_float32_secondary.json",
+    "expected": {
+      "fault_type": "ABC",
+      "distance_km": 26.2999,
+      "inception_s": 0.0561823
+    }
+  },
+  {
+    "name": "r15_three_rates",
+    "record": "r15_three_rates.cfg",
+    "case": "r15_three_rates.json",
+    "expected": {
+      "fault_type": "CAG",
+      "distance_km": 59.1093,
+      "inception_s": 0.0476212
+    }
+  },
+  {
+    "name": "r16_ascii_shuffled",
+    "record": "r16_ascii_shuffled.cfg",
+    "case": "r16_ascii_shuffled.json",
+    "expected": {
+      "fault_type": "AB",
+      "distance_km": 146.5286,
+      "inception_s": 0.0529242
+    }
+  },
+  {
+    "name": "r17_high_resistance",
+    "record": "r17_high_resistance.cfg",
+    "case": "r17_high_resistance.json",
+    "expected": {
+      "fault_type": "AG",
+      "distance_km": 49.071,
+      "inception_s": 0.0433362
+    }
+  },
+  {
+    "name": "r18_high_resistance_2013",
+    "record": "r18_high_resistance_2013.cfg",
+    "case": "r18_high_resistance_2013.json",
+    "expected": {
+      "fault_type": "CG",
+      "distance_km": 198.2092,
+      "inception_s": 0.0565771
+    }
+  },
+  {
+    "name": "r19_phase_resistance",
+    "record": "r19_phase_resistance.cfg",
+    "case": "r19_phase_resistance.json",
+    "expected": {
+      "fault_type": "CA",
+      "distance_km": 88.5687,
+      "inception_s": 0.0425537
+    }
+  },
+  {
+    "name": "r20_short_record",
+    "record": "r20_short_record.cfg",
+    "case": "r20_short_record.json",
+    "expected": {
+      "fault_type": "BCG",
+      "distance_km": 7.0875,
+      "inception_s": 0.0284384
+    }
+  },
+  {
+    "name": "r21_secondary_volts_only",
+    "record": "r21_secondary_volts_only.cfg",
+    "case": "r21_secondary_volts_only.json",
+    "expected": {
+      "fault_type": "BG",
+      "distance_km": 55.6309,
+      "inception_s": 0.0468252
+    }
+  },
+  {
+    "name": "r22_cff_float32",
+    "record": "r22_cff_float32.cff",
+    "case": "r22_cff_float32.json",
+    "expected": {
+      "fault_type": "ABG",
+      "distance_km": 33.9279,
+      "inception_s": 0.0393478
+    }
+  },
+  {
+    "name": "r23_three_phase_resistive",
+    "record": "r23_three_phase_resistive.cfg",
+    "case": "r23_three_phase_resistive.json",
+    "expected": {
+      "fault_type": "ABC",
+      "distance_km": 8.9826,
+      "inception_s": 0.0439863
+    }
+  },
+  {
+    "name": "r24_timestamps_50hz",
+    "record": "r24_timestamps_50hz.cfg",
+    "case": "r24_timestamps_50hz.json",
+    "expected": {
+      "fault_type": "AG",
+      "distance_km": 6.6883,
+      "inception_s": 0.0582212
+    }
+  },
+  {
+    "name": "r25_weak_ground",
+    "record": "r25_weak_ground.cfg",
+    "case": "r25_weak_ground.json",
+    "expected": {
+      "fault_type": "ABG",
+      "distance_km": 38.3222,
+      "inception_s": 0.0458006
+    }
+  },
+  {
+    "name": "r26_weak_ground_cff",
+    "record": "r26_weak_ground_cff.cff",
+    "case": "r26_weak_ground_cff.json",
+    "expected": {
+      "fault_type": "CAG",
+      "distance_km": 25.5891,
+      "inception_s": 0.0461443
+    }
+  }
+]
